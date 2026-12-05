@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>MLK Settings™ V1</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #090a0c; color: #f3f3f4; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 12% 18%, #37383d45, transparent 30%), radial-gradient(ellipse at 88% 82%, #45464c35, transparent 34%), #090a0c; color: #f3f3f4; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .backdrop { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .backdrop::before, .backdrop::after { content: ""; position: absolute; width: 42vw; height: 42vw; min-width: 260px; min-height: 260px; border: 1px solid #aaa9ad1c; border-radius: 50%; box-shadow: 0 0 0 26px #aaa9ad08, 0 0 0 54px #aaa9ad06, inset 0 0 90px #aaa9ad07; animation: drift 16s ease-in-out infinite alternate; }
+    .backdrop::before { top: -18vw; right: -9vw; }
+    .backdrop::after { bottom: -24vw; left: -10vw; animation-delay: -6s; }
+    @keyframes drift { from { transform: translate3d(-10px, -8px, 0) scale(.98); } to { transform: translate3d(15px, 18px, 0) scale(1.05); } }
+
+    .loader { position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #292a2e 0%, #131417 38%, #090a0c 78%); transition: opacity .65s ease, visibility .65s ease; }
+    .loader.done { opacity: 0; visibility: hidden; }
+    .loader::before { content: ""; position: absolute; inset: -25%; background: radial-gradient(ellipse at 27% 32%, #ffffff18, transparent 20%), radial-gradient(ellipse at 74% 66%, #ffffff15, transparent 24%), radial-gradient(ellipse at 52% 12%, #aaa9ad1c, transparent 27%); filter: blur(26px); animation: ambient 8s ease-in-out infinite alternate; }
+    .loader::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, #f1f1f218 1px, transparent 1.5px); background-size: 38px 38px; mask-image: radial-gradient(ellipse at center, #000 12%, transparent 76%); }
+    .loader > * { position: relative; z-index: 1; }
+    .loader-eye { width: 104px; height: 104px; margin-bottom: 20px; filter: drop-shadow(0 0 22px #fff3); animation: eye-spin 8s linear infinite, eye-float 3.4s ease-in-out infinite; }
+    .eye-outline { fill: #101113; stroke: #e7e7e9; stroke-width: 3; stroke-linejoin: round; }
+    .eye-iris { fill: #27282b; stroke: #c4c4c7; stroke-width: 2; transform-origin: 60px 60px; animation: iris-shift 2.8s ease-in-out infinite alternate; }
+    .eye-pupil { fill: #f0f0f1; transform-origin: 60px 60px; animation: iris-shift 2.8s ease-in-out infinite alternate; }
+    .eye-glint { fill: #fff; animation: glint 1.8s ease-in-out infinite alternate; }
+    .loader-title { overflow: hidden; width: max-content; max-width: 94vw; color: #f3f3f4; font-family: "Segoe Script", "Lucida Handwriting", "Mistral", "Brush Script MT", cursive; font-size: clamp(36px, 8vw, 64px); font-style: italic; font-weight: 600; line-height: 1.25; letter-spacing: -.04em; white-space: nowrap; text-shadow: 0 2px 22px #fff3; clip-path: inset(0 100% 0 0); animation: write-on 2.45s .35s cubic-bezier(.42,0,.2,1) forwards; }
+    .loader-title sup { display: inline-block; margin-left: .1em; font-family: Inter, Arial, sans-serif; font-size: .24em; font-style: normal; font-weight: 500; vertical-align: super; letter-spacing: 0; }
+    .loader-tagline { margin: 13px 0 0; color: #c2c2c6; font-size: 11px; font-weight: 550; letter-spacing: .24em; text-align: center; text-transform: uppercase; opacity: 0; transform: translateY(8px); animation: appear .7s 2.55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes eye-spin { to { transform: rotate(360deg); } }
+    @keyframes eye-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    @keyframes iris-shift { from { translate: -5px 0; } to { translate: 5px 0; } }
+    @keyframes glint { from { opacity: .5; } to { opacity: 1; } }
+    @keyframes ambient { from { transform: translate3d(-2%, -1%, 0) scale(.96); } to { transform: translate3d(2%, 1%, 0) scale(1.05); } }
+    @keyframes write-on { to { clip-path: inset(0 0 0 0); } }
+    @keyframes appear { to { opacity: 1; transform: translateY(0); } }
+
+    .page { width: min(1120px, 100%); min-height: 100vh; margin: 0 auto; padding: 28px 24px 44px; }
+    .screen[hidden] { display: none; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0 24px; border-bottom: 1px solid #ffffff1a; }
+    .wordmark { color: #f3f3f4; font-size: 15px; font-weight: 760; letter-spacing: .14em; text-transform: uppercase; }
+    .wordmark sup { margin-left: 2px; color: #aaa; font-size: 8px; letter-spacing: 0; }
+    .demo-chip { padding: 6px 9px; border: 1px solid #505156; border-radius: 999px; color: #ceced1; font-size: 10px; font-weight: 750; letter-spacing: .09em; }
+
+    .auth-wrap { display: grid; min-height: calc(100vh - 100px); place-items: center; }
+    .auth-card { width: min(100%, 430px); padding: 30px; border: 1px solid #34353a; border-radius: 18px; background: #111214ed; box-shadow: 0 28px 90px #0009, 0 0 70px #ffffff08; }
+    .auth-card h1 { margin: 0 0 8px; font-size: 27px; letter-spacing: -.035em; }
+    .intro { margin: 0 0 25px; color: #aaaab0; font-size: 13px; line-height: 1.5; }
+    label { display: block; margin: 0 0 7px; color: #e6e6e8; font-size: 12px; font-weight: 650; }
+    input { width: 100%; height: 45px; margin: 0 0 17px; padding: 0 12px; border: 1px solid #414247; border-radius: 8px; outline: 0; background: #0c0d0f; color: #f4f4f5; font-size: 13px; }
+    input::placeholder { color: #747479; }
+    input:focus { border-color: #b7b7bb; box-shadow: 0 0 0 3px #ffffff12; }
+    #confirm-wrap[hidden] { display: none; }
+    .hint { margin: -2px 0 15px; color: #99999e; font-size: 11px; line-height: 1.45; }
+    .primary { width: 100%; min-height: 45px; border: 1px solid #f0f0f1; border-radius: 8px; background: #ededee; color: #101113; font-size: 13px; font-weight: 750; transition: background .16s, transform .16s, box-shadow .16s; }
+    .primary:hover { transform: translateY(-1px); background: #fff; box-shadow: 0 8px 26px #ffffff20; }
+    .primary:disabled { cursor: wait; opacity: .65; }
+    .switch-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; margin: 19px 0 0; padding-top: 17px; border-top: 1px solid #303136; color: #aaaab0; font-size: 12px; }
+    .switch-button, .text-button { padding: 4px; border: 0; background: transparent; color: #f1f1f2; font-size: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+    .switch-button:hover, .text-button:hover { color: #fff; }
+    .privacy { margin: 16px 0 0; color: #87878d; font-size: 10px; line-height: 1.5; text-align: center; }
+    #status { min-height: 19px; margin: 13px 0 0; color: #e6e6e8; font-size: 12px; text-align: center; }
+    #status.loading::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border: 2px solid #4b4c51; border-top-color: #ededee; border-radius: 50%; vertical-align: -2px; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .dashboard-head { padding: 34px 0 24px; }
+    .dashboard-head h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.04em; }
+    .dashboard-head p { margin: 0; color: #a7a7ac; font-size: 14px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .tile { min-height: 175px; padding: 20px; border: 1px solid #3a3b40; border-radius: 14px; background: linear-gradient(145deg, #17181b, #101113); box-shadow: 0 12px 35px #0005; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .tile:hover { transform: translateY(-3px); border-color: #696a70; background: linear-gradient(145deg, #1d1e22, #111214); }
+    .tile-icon { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 17px; border: 1px solid #5a5b61; border-radius: 10px; color: #f2f2f3; font-size: 17px; }
+    .tile h2 { margin: 0 0 6px; font-size: 16px; }
+    .tile p { min-height: 36px; margin: 0 0 12px; color: #a5a5aa; font-size: 12px; line-height: 1.5; }
+    .tile button, .tile-link { padding: 0; border: 0; background: transparent; color: #eee; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .chat-card { overflow: hidden; border: 1px solid #3a3b40; border-radius: 14px; background: #111214; box-shadow: 0 18px 50px #0006; }
+    .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 20px; border-bottom: 1px solid #303136; }
+    .chat-head h2 { margin: 0; font-size: 16px; }
+    .local-tag { color: #aaaab0; font-size: 10px; letter-spacing: .05em; }
+    .messages { min-height: 165px; max-height: 270px; overflow-y: auto; padding: 16px 20px; }
+    .message { width: fit-content; max-width: 90%; margin: 0 0 10px; padding: 9px 12px; border: 1px solid #34353a; border-radius: 5px 12px 12px; background: #191a1e; color: #e2e2e5; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; animation: message-in .22s ease-out both; }
+    .message strong { display: block; margin-bottom: 2px; color: #aaaab0; font-size: 10px; }
+    @keyframes message-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-compose { display: flex; gap: 9px; padding: 12px; border-top: 1px solid #303136; }
+    .chat-compose input { height: 42px; margin: 0; flex: 1; }
+    .send-button { min-width: 88px; padding: 0 14px; border: 1px solid #ededee; border-radius: 8px; background: #ededee; color: #111214; font-size: 12px; font-weight: 750; }
+    .send-button:hover { background: white; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 30; max-width: min(380px, calc(100vw - 40px)); padding: 12px 16px; border: 1px solid #55565b; border-radius: 10px; background: #1b1c20; color: #efeff1; font-size: 12px; box-shadow: 0 14px 40px #0008; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .rules-list { margin: 8px 0 0; padding-left: 20px; color: #c3c3c7; font-size: 13px; line-height: 1.8; }
+    .dashboard-footer { padding-top: 20px; color: #838389; font-size: 10px; text-align: center; }
+    @media (max-width: 780px) { .tiles { grid-template-columns: 1fr; } .tile { min-height: 0; } .tile p { min-height: 0; } }
+    @media (max-width: 480px) { .page { padding: 18px 14px 30px; } .auth-card { padding: 24px 20px; } .chat-head { align-items: flex-start; flex-direction: column; gap: 5px; } .chat-compose { flex-wrap: wrap; } .send-button { height: 42px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .logout-button { padding: 7px 10px; border: 1px solid #55565b; border-radius: 7px; background: #17181b; color: #e6e6e8; font-size: 11px; font-weight: 700; }
+    .discord-login { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 15px; text-decoration: none; }
+    .discord-login:hover { color: #111214; }
+    .auth-status { min-height: 18px; margin: 13px 0 0; color: #d3d3d6; font-size: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="loader" id="page-loader" aria-label="MLK Settings wird geladen">
+    <svg class="loader-eye" viewBox="0 0 120 120" role="img" aria-label="Animiertes Auge"><path class="eye-outline" d="M12 60C25 39 42 28 60 28s35 11 48 32c-13 21-30 32-48 32S25 81 12 60Z"/><circle class="eye-iris" cx="60" cy="60" r="22"/><circle class="eye-pupil" cx="60" cy="60" r="9"/><circle class="eye-glint" cx="64" cy="55" r="3"/></svg>
+    <div class="loader-title">MLK Settings™ V1</div>
+    <p class="loader-tagline">Deine Tweaks. Deine Performance.</p>
+  </div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="wordmark">MLK Settings<sup>™</sup> V1</div>
+      <button class="logout-button" id="change-user" type="button" hidden>Username ändern</button>
+    </header>
+
+    <section class="screen" id="auth-screen">
+      <div class="auth-wrap">
+        <div class="auth-card">
+          <h1>Willkommen</h1>
+          <p class="intro">Wähle einen Username, um zu MLK Settings™ V1 weiterzugehen.</p>
+          <form id="guest-form" autocomplete="off">
+            <label for="guest-username">Username</label>
+            <input id="guest-username" name="username" type="text" placeholder="Dein Username" maxlength="24" autocomplete="off" required>
+            <button class="primary" type="submit">Weiter</button>
+          </form>
+          <p class="privacy">Dein Username wird nicht gespeichert oder versendet. Er bleibt nur erhalten, solange diese Seite geöffnet ist.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="dashboard-screen" hidden>
+      <div class="dashboard-head">
+        <h1>Willkommen<span id="welcome-name"></span></h1>
+        <p>Dein Bereich für Tweaks, Regeln und Community-Austausch.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile">
+          <div class="tile-icon" aria-hidden="true">⌁</div>
+          <h2>Main Tweak</h2>
+          <p>Öffne den Hauptbereich für deinen Tweak.</p>
+          <button type="button" data-action="tweak">Main Tweak öffnen →</button>
+        </article>
+        <article class="tile">
+          <div class="tile-icon" aria-hidden="true">↗</div>
+          <h2>Discord Server</h2>
+          <p>Der Einladungslink kann hier ergänzt werden.</p>
+          <a class="tile-link" href="https://discord.gg/uMtMjhEpxF" target="_blank" rel="noopener noreferrer">Discord beitreten →</a>
+        </article>
+        <article class="tile">
+          <div class="tile-icon" aria-hidden="true">≡</div>
+          <h2>Community-Regeln</h2>
+          <p>Ein freundlicher und hilfreicher Ort für alle.</p>
+          <button type="button" data-action="rules">Regeln ansehen →</button>
+        </article>
+      </div>
+
+      <section class="chat-card" aria-labelledby="chat-title">
+        <div class="chat-head">
+          <h2 id="chat-title">Community helps Community</h2>
+          <span class="local-tag">LOKAL · NICHT GESPEICHERT</span>
+        </div>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="message"><strong>MLK Community</strong>Willkommen! Helft euch freundlich und teilt keine privaten Daten.</div>
+        </div>
+        <form class="chat-compose" id="chat-form">
+          <input id="chat-input" type="text" maxlength="240" placeholder="Schreib eine Nachricht …" autocomplete="off" required>
+          <button class="send-button" type="submit">Senden</button>
+        </form>
+      </section>
+      <div class="dashboard-footer">Username und Chat-Nachrichten werden nicht gespeichert oder versendet.</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const authScreen = document.querySelector('#auth-screen');
+    const dashboardScreen = document.querySelector('#dashboard-screen');
+    const guestForm = document.querySelector('#guest-form');
+    const changeUserButton = document.querySelector('#change-user');
+    const toast = document.querySelector('#toast');
+    let currentUsername = '';
+    let toastTimer;
+
+    guestForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      currentUsername = document.querySelector('#guest-username').value.trim().slice(0, 24);
+      if (!currentUsername) return;
+      document.querySelector('#welcome-name').textContent = ', ' + currentUsername;
+      authScreen.hidden = true;
+      dashboardScreen.hidden = false;
+      changeUserButton.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    changeUserButton.addEventListener('click', () => {
+      currentUsername = '';
+      document.querySelector('#guest-username').value = '';
+      document.querySelector('#welcome-name').textContent = '';
+      dashboardScreen.hidden = true;
+      authScreen.hidden = false;
+      changeUserButton.hidden = true;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('[data-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.action;
+        if (action === 'tweak') window.location.href = 'main-tweak.html';
+        if (action === 'rules') showToast('Regeln: Seid freundlich, helft respektvoll und teilt keine privaten Daten.');
+      });
+    });
+
+    document.querySelector('#chat-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = document.querySelector('#chat-input');
+      const message = input.value.trim();
+      if (!message) return;
+      const row = document.createElement('div');
+      row.className = 'message';
+      const author = document.createElement('strong');
+      author.textContent = currentUsername || 'Gast';
+      row.append(author, document.createTextNode(message));
+      document.querySelector('#messages').appendChild(row);
+      input.value = '';
+      document.querySelector('#messages').scrollTop = document.querySelector('#messages').scrollHeight;
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    window.setTimeout(() => document.querySelector('#page-loader').classList.add('done'), 3900);
+  </script>
+</body>
+</html>
+
+
+
+
+
