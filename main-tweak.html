@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>Main Tweak · MLK Settings™ V1</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #090a0c; color: #f3f3f4; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 12% 18%, #37383d45, transparent 30%), radial-gradient(ellipse at 88% 82%, #45464c35, transparent 34%), #090a0c; }
+    main { width: min(1050px, 100%); margin: 0 auto; padding: 28px 24px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0 24px; border-bottom: 1px solid #ffffff1a; }
+    .brand { font-size: 15px; font-weight: 760; letter-spacing: .14em; text-transform: uppercase; }
+    .brand sup { margin-left: 2px; color: #aaa; font-size: 8px; letter-spacing: 0; }
+    .demo { padding: 6px 9px; border: 1px solid #505156; border-radius: 999px; color: #ceced1; font-size: 10px; font-weight: 750; letter-spacing: .09em; }
+    a.back { display: inline-block; margin: 26px 0 22px; color: #c4c4c8; font-size: 13px; text-decoration: none; }
+    a.back:hover, a { color: #eee; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.04em; }
+    .intro { margin: 0 0 28px; color: #a7a7ac; font-size: 14px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { min-height: 255px; padding: 20px; border: 1px solid #3a3b40; border-radius: 15px; background: linear-gradient(145deg, #191a1d, #101113); box-shadow: 0 18px 55px #0005; transition: transform .18s ease, border-color .18s ease; }
+    .card:hover { transform: translateY(-3px); border-color: #727378; }
+    .icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border: 1px solid #626368; border-radius: 11px; color: #eee; font-size: 17px; }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    .card p { min-height: 68px; margin: 0 0 16px; color: #aaaab0; font-size: 12px; line-height: 1.6; }
+    .action { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid #e3e3e5; border-radius: 8px; background: #e7e7e8; color: #111214; font-size: 11px; font-weight: 750; text-decoration: none; transition: background .15s, transform .15s; }
+    .action:hover { transform: translateY(-1px); background: white; color: #111214; }
+    .howto { margin-top: 20px; padding: 24px; border: 1px solid #3a3b40; border-radius: 15px; background: #111214e8; }
+    .howto h2 { margin-bottom: 14px; font-size: 19px; }
+    .howto h3 { margin: 20px 0 8px; font-size: 13px; }
+    .howto ol, .howto ul { margin: 0; padding-left: 20px; color: #c1c1c6; font-size: 12px; line-height: 1.85; }
+    .howto p { margin: 8px 0; color: #a9a9ae; font-size: 12px; line-height: 1.7; }
+    .tip { margin-top: 15px !important; padding: 12px 14px; border-left: 2px solid #b9b9bd; background: #ffffff08; }
+    .source { color: #aaaab0; font-size: 11px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .card { min-height: 0; } .card p { min-height: 0; } }
+    @media (max-width: 480px) { main { padding: 18px 14px 34px; } header { align-items: flex-start; flex-direction: column; } .howto { padding: 18px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><div class="brand">MLK Settings<sup>™</sup> V1</div><span class="demo">FPS-TIPPS · CLEANER · HOW TO</span></header>
+    <a class="back" id="back-dashboard" href="index.html">← Zurück zum Dashboard</a>
+    <h1>Main Tweak</h1>
+    <p class="intro">Praktische FiveM-Hilfe: Grafik-Tipps, ein Cache-Cleaner mit Sicherheitsabfrage und eine kurze Anleitung. Ein pauschaler FPS-Boost kann je nach PC und Server nicht garantiert werden.</p>
+
+    <section class="grid" aria-label="FiveM-Hilfen">
+      <article class="card">
+        <div class="icon" aria-hidden="true">↗</div>
+        <h2>FPS Setup</h2>
+        <p>Teste Grafikoptionen schrittweise und vergleiche die Leistung an derselben Stelle im Spiel.</p>
+        <a class="action" href="#fps-howto">FPS-Tipps ansehen</a>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">⌫</div>
+        <h2>Cache Cleaner</h2>
+        <p>PowerShell-Skript für den Standard-Cache. Zeigt erst die Einträge und fragt vor dem Löschen nach.</p>
+        <a class="action" href="fivem-cache-cleaner.zip" download>Cleaner herunterladen</a>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">≡</div>
+        <h2>How to Use</h2>
+        <p>Schritt-für-Schritt-Anleitung für FPS-Tipps und Cache-Cleaner.</p>
+        <a class="action" href="#how-to">Anleitung öffnen</a>
+      </article>
+    </section>
+
+    <section class="howto" id="how-to">
+      <h2>How to Use</h2>
+      <h3 id="fps-howto">FPS Setup</h3>
+      <ol>
+        <li>Ändere immer nur eine Grafikoption und vergleiche danach die FPS an derselben Stelle.</li>
+        <li>Wenn du mehr Leistung brauchst, teste zuerst niedrigere Werte bei MSAA, Grasqualität, Schatten, Reflexionen und erweiterter Sichtweite.</li>
+        <li>Schließe nicht benötigte Overlays und Hintergrundprogramme. Stelle Änderungen zurück, wenn sie nichts verbessern.</li>
+      </ol>
+      <p class="tip">Diese Tipps ändern keine Spieldateien, Registry, Treiber oder Anti-Cheat-Einstellungen. Der Effekt hängt von PC, Grafikoptionen und Server ab. Bei anhaltenden Einbrüchen empfiehlt Cfx, einen Trace zur Fehlersuche zu erstellen.</p>
+
+      <h3>Cache Cleaner verwenden</h3>
+      <ol>
+        <li>Beende FiveM vollständig.</li>
+        <li>Lade <a href="fivem-cache-cleaner.zip" download>fivem-cache-cleaner.zip</a> herunter, entpacke die ZIP und öffne fivem-cache-cleaner.ps1 mit PowerShell.</li>
+        <li>Prüfe den angezeigten Cache-Pfad und die Liste. Bestätige nur mit <strong>J</strong>, wenn du löschen möchtest; mit <strong>N</strong> brichst du ab.</li>
+        <li>Der Cleaner lässt den Ordner <code>game</code> aus. FiveM kann entfernte Cache-Daten beim nächsten Start erneut laden.</li>
+      </ol>
+      <p class="tip">Das Skript nutzt den Standardpfad unter <code>%localappdata%\FiveM\FiveM.app\data\cache</code>, braucht keine Administratorrechte und ändert keine anderen Ordner. Wenn der Pfad bei dir abweicht, bricht es ab; Falls Windows die Ausführung blockiert, schalte den Schutz nicht ab; öffne den Cache manuell und lösche nur Einträge außer game.</p>
+      <p class="source">FiveM-Support: <a href="https://support.cfx.re/hc/en-us/articles/8016397932444-FiveM-Client-and-Server-Platform-Support-FAQ" target="_blank" rel="noreferrer">Installationspfad</a> · <a href="https://docs.fivem.net/docs/support/client-issues/" target="_blank" rel="noreferrer">FPS-Einbrüche und Trace</a></p>
+    </section>
+  </main>
+<script>document.querySelector('#back-dashboard').addEventListener('click', (event) => { if (history.length > 1) { event.preventDefault(); history.back(); } });</script>
+</body>
+</html>
+
+
+
+
