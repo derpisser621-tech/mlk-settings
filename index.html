@@ -29,12 +29,18 @@
     .eye-iris { fill: #27282b; stroke: #c4c4c7; stroke-width: 2; transform-origin: 60px 60px; animation: iris-shift 3.4s cubic-bezier(.45,0,.55,1) infinite alternate; }
     .eye-pupil { fill: #f0f0f1; transform-origin: 60px 60px; animation: iris-shift 3.4s cubic-bezier(.45,0,.55,1) infinite alternate; }
     .eye-glint { fill: #fff; animation: glint 1.8s ease-in-out infinite alternate; }
-    .loader-title { overflow: hidden; width: max-content; max-width: 94vw; color: #f3f3f4; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(36px, 8vw, 66px); font-weight: 780; line-height: 1.2; letter-spacing: -.065em; white-space: nowrap; text-shadow: 0 2px 28px #fff3; clip-path: inset(0 100% 0 0); animation: write-on 1.9s .45s cubic-bezier(.2,.75,.2,1) forwards; }
-    .loader-title sup { display: inline-block; margin-left: .1em; font-family: Inter, Arial, sans-serif; font-size: .24em; font-weight: 500; vertical-align: super; letter-spacing: 0; }
-    .loader-tagline { margin: 15px 0 0; color: #c2c2c6; font-size: 11px; font-weight: 550; letter-spacing: .24em; text-align: center; text-transform: uppercase; opacity: 0; transform: translateY(9px); animation: appear .65s 2.05s cubic-bezier(.2,.8,.2,1) forwards; }
+    .loader-title { display: flex; flex-direction: column; align-items: center; gap: 1px; width: max-content; max-width: 94vw; color: #f3f3f4; font-family: Inter, ui-sans-serif, system-ui, sans-serif; text-align: center; }
+    .loader-mlk { display: block; font-size: clamp(54px, 12vw, 82px); font-weight: 850; line-height: .96; letter-spacing: -.09em; background: linear-gradient(115deg, #aaaab0 8%, #fff 42%, #d7d7da 68%, #fff 90%); background-size: 220% 100%; background-position: 100% 50%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 5px 22px #fff2); opacity: 0; transform: translateY(15px) scale(.96); animation: brand-in .72s .42s cubic-bezier(.2,.8,.2,1) forwards, brand-shine 1.25s .7s ease-out both; }
+    .loader-settings { display: flex; align-items: baseline; gap: 0; margin-top: 9px; color: #d3d3d6; font-size: clamp(11px, 2.5vw, 15px); font-weight: 700; line-height: 1.2; letter-spacing: .28em; text-transform: uppercase; opacity: 0; transform: translateY(9px); animation: settings-in .65s 1.05s cubic-bezier(.2,.8,.2,1) forwards; }
+    .loader-settings sup { margin-left: 1px; font-size: .55em; font-weight: 500; vertical-align: super; letter-spacing: 0; }
+    .loader-settings b { margin-left: 12px; padding-left: 12px; border-left: 1px solid #ffffff50; color: #8f9096; font-size: .8em; font-weight: 600; letter-spacing: .12em; }
+    .loader-tagline { margin: 16px 0 0; color: #aaaab0; font-size: 10px; font-weight: 600; letter-spacing: .25em; text-align: center; text-transform: uppercase; opacity: 0; transform: translateY(9px); animation: appear .65s 1.45s cubic-bezier(.2,.8,.2,1) forwards; }
     .loader-progress { width: min(190px, 54vw); height: 2px; margin-top: 23px; overflow: hidden; border-radius: 2px; background: #ffffff19; opacity: 0; animation: appear .45s 1.8s ease forwards; }
     .loader-progress span { display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #77787e, #f3f3f4, #a5a6ab); box-shadow: 0 0 12px #fff8; animation: progress-sweep 1.7s 1.9s cubic-bezier(.5,0,.3,1) both; }
     @keyframes eye-enter { from { opacity: 0; transform: scale(.72) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes brand-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes settings-in { to { opacity: 1; transform: translateY(0); } }
+    @keyframes brand-shine { 0% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes eye-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
     @keyframes orbit-spin { to { transform: rotate(360deg); } }
     @keyframes iris-shift { from { translate: -5px 0; } to { translate: 5px 0; } }
@@ -120,7 +126,7 @@
   <div class="backdrop" aria-hidden="true"></div>
   <div class="loader" id="page-loader" aria-label="MLK Settings wird geladen">
     <svg class="loader-eye" viewBox="0 0 120 120" role="img" aria-label="Animiertes MLK-Auge"><circle class="eye-orbit" cx="60" cy="60" r="53"/><circle class="orbit-dot" cx="60" cy="7" r="2.7"/><path class="eye-outline" d="M12 60C25 39 42 28 60 28s35 11 48 32c-13 21-30 32-48 32S25 81 12 60Z"/><circle class="eye-iris" cx="60" cy="60" r="22"/><circle class="eye-pupil" cx="60" cy="60" r="9"/><circle class="eye-glint" cx="64" cy="55" r="3"/></svg>
-    <div class="loader-title">MLK Settings™ V1</div>
+    <div class="loader-title" aria-label="MLK Settings™ V1"><span class="loader-mlk">MLK</span><span class="loader-settings"><span>Settings<sup>™</sup></span><b>V1</b></span></div>
     <p class="loader-tagline">Deine Tweaks. Deine Performance.</p>
     <div class="loader-progress" aria-hidden="true"><span></span></div>
   </div>
